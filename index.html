@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Travel Agency | Premium Experiences</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --accent: #2d5a8c;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+            font-size: 24px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary);
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #c19b2a;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.8), rgba(26, 54, 93, 0.9)), url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            background: var(--primary);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Booking Section */
+        .booking-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e6eef7 100%);
+        }
+
+        .booking-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .booking-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px 30px;
+        }
+
+        .booking-header h2 {
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .booking-header h2 i {
+            color: var(--secondary);
+        }
+
+        .booking-form {
+            padding: 30px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1 1 300px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+
+        .form-footer {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .form-footer p {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Auth Forms */
+        .auth-section {
+            padding: 80px 0;
+            background-color: #f0f4f8;
+        }
+
+        .auth-container {
+            max-width: 450px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .auth-tabs {
+            display: flex;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: var(--light);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            background: white;
+            color: var(--primary);
+        }
+
+        .auth-form {
+            padding: 30px;
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        /* Dashboard Section */
+        .dashboard-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .dashboard-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .dashboard-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px 30px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dashboard-header h2 i {
+            color: var(--secondary);
+        }
+
+        .dashboard-content {
+            padding: 30px;
+        }
+
+        .bookings-list {
+            margin-top: 20px;
+        }
+
+        .booking-item {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .booking-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .booking-destination {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .booking-date {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .booking-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .booking-detail {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            font-weight: 500;
+        }
+
+        .booking-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 4px;
+            color: white;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background-color: var(--success);
+        }
+
+        .notification.error {
+            background-color: var(--danger);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .booking-header-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification Area -->
+    <div id="notificationArea"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-globe-americas"></i>
+                    <h1>Luxury Travels</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-section="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-section="booking">Book Now</a></li>
+                        <li><a href="#" class="nav-link" data-section="dashboard">My Bookings</a></li>
+                        <li><a href="#" class="nav-link" data-section="features">Features</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-outline" id="loginBtn">Login</button>
+                    <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+                    <div class="user-info" id="userInfo" style="display: none;">
+                        <span id="userGreeting">Welcome, User!</span>
+                        <button class="btn btn-danger" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="homeSection">
+        <div class="container">
+            <h2>Discover Extraordinary Journeys</h2>
+            <p>Experience luxury, adventure, and personalized service with our premium travel packages. We craft unforgettable memories tailored just for you.</p>
+            <button class="btn btn-primary" id="bookNowBtn">Book Now</button>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section" id="bookingSection">
+        <div class="container">
+            <div class="booking-container">
+                <div class="booking-header">
+                    <h2><i class="fas fa-suitcase"></i> Book Your Dream Vacation</h2>
+                </div>
+                <div class="booking-form">
+                    <form id="bookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="destination">Destination</label>
+                                <select id="destination" class="form-control" required>
+                                    <option value="">Select Destination</option>
+                                    <option value="paris">Paris, France</option>
+                                    <option value="bali">Bali, Indonesia</option>
+                                    <option value="santorini">Santorini, Greece</option>
+                                    <option value="maldives">Maldives</option>
+                                    <option value="tokyo">Tokyo, Japan</option>
+                                    <option value="newyork">New York, USA</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="travelDate">Travel Date</label>
+                                <input type="date" id="travelDate" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="duration">Duration (Days)</label>
+                                <input type="number" id="duration" class="form-control" min="1" max="30" value="7" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="travelers">Number of Travelers</label>
+                                <input type="number" id="travelers" class="form-control" min="1" max="20" value="2" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="accommodation">Accommodation Type</label>
+                                <select id="accommodation" class="form-control" required>
+                                    <option value="">Select Accommodation</option>
+                                    <option value="luxury">Luxury Resort</option>
+                                    <option value="boutique">Boutique Hotel</option>
+                                    <option value="villa">Private Villa</option>
+                                    <option value="eco">Eco Lodge</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="transport">Transportation</label>
+                                <select id="transport" class="form-control" required>
+                                    <option value="">Select Transportation</option>
+                                    <option value="flight">Flight Included</option>
+                                    <option value="none">Arrange My Own</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" class="form-control" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nationality">Nationality</label>
+                                <input type="text" id="nationality" class="form-control" placeholder="Enter your nationality" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests</label>
+                            <textarea id="specialRequests" class="form-control" rows="4" placeholder="Any special requirements or preferences..."></textarea>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <button type="submit" class="btn btn-primary" style="padding: 12px 40px; font-size: 18px;">
+                                <i class="fas fa-paper-plane"></i> Submit Booking Request
+                            </button>
+                            <p>One of our travel experts will contact you within 24 hours to confirm your booking</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section" id="dashboardSection">
+        <div class="container">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-user-circle"></i> My Bookings</h2>
+                </div>
+                <div class="dashboard-content">
+                    <div id="bookingsList" class="bookings-list">
+                        <!-- Bookings will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="featuresSection">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Travel Philosophy</h2>
+                <p>We're committed to delivering exceptional experiences that combine luxury, adventure, and sustainability.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Luxury Experiences</h3>
+                    <p>Indulge in premium accommodations, exclusive access, and personalized services that redefine luxury travel.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Adventure with Safety</h3>
+                    <p>Explore thrilling destinations with our carefully vetted partners and comprehensive safety protocols.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <h3>Personalization at Scale</h3>
+                    <p>Every journey is tailored to your preferences, with attention to the smallest details that matter to you.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Seamless Booking</h3>
+                    <p>Our intuitive platform and dedicated travel consultants ensure a smooth and hassle-free booking experience.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Sustainable Travel</h3>
+                    <p>We're committed to responsible tourism that benefits local communities and preserves natural environments.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Local Partnerships</h3>
+                    <p>We work with trusted local experts to provide authentic experiences and support destination economies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Section -->
+    <section class="auth-section" id="authSection">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" id="loginTab">Login</div>
+                    <div class="auth-tab" id="signupTab">Sign Up</div>
+                </div>
+                <div class="auth-form active" id="loginForm">
+                    <form id="loginFormElement">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                        <div class="form-footer">
+                            <p><a href="#">Forgot your password?</a></p>
+                        </div>
+                    </form>
+                </div>
+                <div class="auth-form" id="signupForm">
+                    <form id="signupFormElement">
+                        <div class="form-group">
+                            <label for="signupName">Full Name</label>
+                            <input type="text" id="signupName" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupEmail">Email Address</label>
+                            <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" class="form-control" placeholder="Create a password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signupConfirmPassword">Confirm Password</label>
+                            <input type="password" id="signupConfirmPassword" class="form-control" placeholder="Confirm your password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                        <div class="form-footer">
+                            <p>By signing up, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Luxury Travels</h3>
+                    <p>Creating extraordinary journeys with personalized service, luxury experiences, and sustainable practices.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-section="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-section="booking">Book Now</a></li>
+                        <li><a href="#" class="nav-link" data-section="dashboard">My Bookings</a></li>
+                        <li><a href="#" class="nav-link" data-section="features">Features</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Luxury Vacations</a></li>
+                        <li><a href="#">Adventure Tours</a></li>
+                        <li><a href="#">Honeymoon Packages</a></li>
+                        <li><a href="#">Corporate Travel</a></li>
+                        <li><a href="#">Custom Itineraries</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, Travel City</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@luxurytravels.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Luxury Travels. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Database Simulation using localStorage
+        const Database = {
+            // Initialize database if not exists
+            init: function() {
+                if (!localStorage.getItem('travelAgencyUsers')) {
+                    localStorage.setItem('travelAgencyUsers', JSON.stringify([]));
+                }
+                if (!localStorage.getItem('travelAgencyBookings')) {
+                    localStorage.setItem('travelAgencyBookings', JSON.stringify([]));
+                }
+                if (!localStorage.getItem('travelAgencyCurrentUser')) {
+                    localStorage.setItem('travelAgencyCurrentUser', JSON.stringify(null));
+                }
+            },
+            
+            // User management
+            getUsers: function() {
+                return JSON.parse(localStorage.getItem('travelAgencyUsers'));
+            },
+            
+            addUser: function(user) {
+                const users = this.getUsers();
+                users.push(user);
+                localStorage.setItem('travelAgencyUsers', JSON.stringify(users));
+            },
+            
+            findUser: function(email) {
+                const users = this.getUsers();
+                return users.find(user => user.email === email);
+            },
+            
+            // Booking management
+            getBookings: function() {
+                return JSON.parse(localStorage.getItem('travelAgencyBookings'));
+            },
+            
+            addBooking: function(booking) {
+                const bookings = this.getBookings();
+                // Generate a unique ID for the booking
+                booking.id = Date.now().toString();
+                booking.userEmail = this.getCurrentUser().email;
+                bookings.push(booking);
+                localStorage.setItem('travelAgencyBookings', JSON.stringify(bookings));
+                return booking.id;
+            },
+            
+            getUserBookings: function(email) {
+                const bookings = this.getBookings();
+                return bookings.filter(booking => booking.userEmail === email);
+            },
+            
+            deleteBooking: function(bookingId) {
+                const bookings = this.getBookings();
+                const updatedBookings = bookings.filter(booking => booking.id !== bookingId);
+                localStorage.setItem('travelAgencyBookings', JSON.stringify(updatedBookings));
+            },
+            
+            // Current user session
+            setCurrentUser: function(user) {
+                localStorage.setItem('travelAgencyCurrentUser', JSON.stringify(user));
+            },
+            
+            getCurrentUser: function() {
+                return JSON.parse(localStorage.getItem('travelAgencyCurrentUser'));
+            },
+            
+            clearCurrentUser: function() {
+                localStorage.setItem('travelAgencyCurrentUser', JSON.stringify(null));
+            }
+        };
+
+        // UI Controller
+        const UIController = {
+            // Show notification
+            showNotification: function(message, type = 'success') {
+                const notificationArea = document.getElementById('notificationArea');
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                notificationArea.appendChild(notification);
+                
+                // Show notification
+                setTimeout(() => {
+                    notification.classList.add('show');
+                }, 100);
+                
+                // Hide and remove after 3 seconds
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        notificationArea.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            },
+            
+            // Update UI based on authentication state
+            updateAuthUI: function() {
+                const currentUser = Database.getCurrentUser();
+                const authButtons = document.getElementById('authButtons');
+                const loginBtn = document.getElementById('loginBtn');
+                const signupBtn = document.getElementById('signupBtn');
+                const userInfo = document.getElementById('userInfo');
+                const userGreeting = document.getElementById('userGreeting');
+                
+                if (currentUser) {
+                    // User is logged in
+                    loginBtn.style.display = 'none';
+                    signupBtn.style.display = 'none';
+                    userInfo.style.display = 'flex';
+                    userGreeting.textContent = `Welcome, ${currentUser.name.split(' ')[0]}!`;
+                } else {
+                    // User is not logged in
+                    loginBtn.style.display = 'block';
+                    signupBtn.style.display = 'block';
+                    userInfo.style.display = 'none';
+                }
+            },
+            
+            // Render bookings in dashboard
+            renderBookings: function() {
+                const currentUser = Database.getCurrentUser();
+                const bookingsList = document.getElementById('bookingsList');
+                
+                if (!currentUser) {
+                    bookingsList.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-user-lock"></i>
+                            <h3>Please log in to view your bookings</h3>
+                            <p>You need to be logged in to see your travel bookings.</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const userBookings = Database.getUserBookings(currentUser.email);
+                
+                if (userBookings.length === 0) {
+                    bookingsList.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-suitcase"></i>
+                            <h3>No bookings yet</h3>
+                            <p>You haven't made any bookings yet. Start planning your dream vacation!</p>
+                            <button class="btn btn-primary" id="bookFromDashboard" style="margin-top: 20px;">Book Now</button>
+                        </div>
+                    `;
+                    
+                    document.getElementById('bookFromDashboard').addEventListener('click', function() {
+                        document.getElementById('bookingSection').scrollIntoView({ behavior: 'smooth' });
+                    });
+                } else {
+                    bookingsList.innerHTML = userBookings.map(booking => `
+                        <div class="booking-item">
+                            <div class="booking-header-row">
+                                <div class="booking-destination">${this.getDestinationName(booking.destination)}</div>
+                                <div class="booking-date">${new Date(booking.travelDate).toLocaleDateString()}</div>
+                            </div>
+                            <div class="booking-details">
+                                <div class="booking-detail">
+                                    <span class="detail-label">Duration</span>
+                                    <span class="detail-value">${booking.duration} days</span>
+                                </div>
+                                <div class="booking-detail">
+                                    <span class="detail-label">Travelers</span>
+                                    <span class="detail-value">${booking.travelers} people</span>
+                                </div>
+                                <div class="booking-detail">
+                                    <span class="detail-label">Accommodation</span>
+                                    <span class="detail-value">${this.getAccommodationName(booking.accommodation)}</span>
+                                </div>
+                                <div class="booking-detail">
+                                    <span class="detail-label">Transport</span>
+                                    <span class="detail-value">${this.getTransportName(booking.transport)}</span>
+                                </div>
+                            </div>
+                            <div class="booking-actions">
+                                <button class="btn btn-danger btn-sm delete-booking" data-id="${booking.id}">Cancel Booking</button>
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    // Add event listeners to delete buttons
+                    document.querySelectorAll('.delete-booking').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const bookingId = this.getAttribute('data-id');
+                            AppController.deleteBooking(bookingId);
+                        });
+                    });
+                }
+            },
+            
+            // Helper methods to get display names
+            getDestinationName: function(value) {
+                const destinations = {
+                    'paris': 'Paris, France',
+                    'bali': 'Bali, Indonesia',
+                    'santorini': 'Santorini, Greece',
+                    'maldives': 'Maldives',
+                    'tokyo': 'Tokyo, Japan',
+                    'newyork': 'New York, USA'
+                };
+                return destinations[value] || value;
+            },
+            
+            getAccommodationName: function(value) {
+                const accommodations = {
+                    'luxury': 'Luxury Resort',
+                    'boutique': 'Boutique Hotel',
+                    'villa': 'Private Villa',
+                    'eco': 'Eco Lodge'
+                };
+                return accommodations[value] || value;
+            },
+            
+            getTransportName: function(value) {
+                const transports = {
+                    'flight': 'Flight Included',
+                    'none': 'Arrange My Own'
+                };
+                return transports[value] || value;
+            }
+        };
+
+        // Main Application Controller
+        const AppController = {
+            init: function() {
+                // Initialize database
+                Database.init();
+                
+                // Set up event listeners
+                this.setupEventListeners();
+                
+                // Update UI based on current state
+                UIController.updateAuthUI();
+                UIController.renderBookings();
+                
+                // Set minimum date to today for travel date
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('travelDate').setAttribute('min', today);
+                
+                // Hide auth section initially
+                document.getElementById('authSection').style.display = 'none';
+            },
+            
+            setupEventListeners: function() {
+                // Navigation
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const section = this.getAttribute('data-section');
+                        document.getElementById(`${section}Section`).scrollIntoView({ behavior: 'smooth' });
+                    });
+                });
+                
+                // Book Now button
+                document.getElementById('bookNowBtn').addEventListener('click', function() {
+                    document.getElementById('bookingSection').scrollIntoView({ behavior: 'smooth' });
+                });
+                
+                // Auth buttons
+                document.getElementById('loginBtn').addEventListener('click', this.showAuthSection);
+                document.getElementById('signupBtn').addEventListener('click', this.showAuthSection);
+                document.getElementById('logoutBtn').addEventListener('click', this.logout);
+                
+                // Auth tabs
+                document.getElementById('loginTab').addEventListener('click', this.switchToLogin);
+                document.getElementById('signupTab').addEventListener('click', this.switchToSignup);
+                
+                // Form submissions
+                document.getElementById('loginFormElement').addEventListener('submit', this.handleLogin);
+                document.getElementById('signupFormElement').addEventListener('submit', this.handleSignup);
+                document.getElementById('bookingForm').addEventListener('submit', this.handleBooking);
+            },
+            
+            showAuthSection: function() {
+                document.getElementById('authSection').style.display = 'block';
+                document.getElementById('authSection').scrollIntoView({ behavior: 'smooth' });
+            },
+            
+            switchToLogin: function() {
+                document.getElementById('loginTab').classList.add('active');
+                document.getElementById('signupTab').classList.remove('active');
+                document.getElementById('loginForm').classList.add('active');
+                document.getElementById('signupForm').classList.remove('active');
+            },
+            
+            switchToSignup: function() {
+                document.getElementById('signupTab').classList.add('active');
+                document.getElementById('loginTab').classList.remove('active');
+                document.getElementById('signupForm').classList.add('active');
+                document.getElementById('loginForm').classList.remove('active');
+            },
+            
+            handleLogin: function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                const user = Database.findUser(email);
+                
+                if (user && user.password === password) {
+                    Database.setCurrentUser(user);
+                    UIController.updateAuthUI();
+                    UIController.renderBookings();
+                    document.getElementById('authSection').style.display = 'none';
+                    UIController.showNotification('Login successful!', 'success');
+                    document.getElementById('loginFormElement').reset();
+                } else {
+                    UIController.showNotification('Invalid email or password!', 'error');
+                }
+            },
+            
+            handleSignup: function(e) {
+                e.preventDefault();
+                const name = document.getElementById('signupName').value;
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('signupConfirmPassword').value;
+                
+                if (password !== confirmPassword) {
+                    UIController.showNotification('Passwords do not match!', 'error');
+                    return;
+                }
+                
+                if (Database.findUser(email)) {
+                    UIController.showNotification('User with this email already exists!', 'error');
+                    return;
+                }
+                
+                const newUser = {
+                    name: name,
+                    email: email,
+                    password: password
+                };
+                
+                Database.addUser(newUser);
+                Database.setCurrentUser(newUser);
+                UIController.updateAuthUI();
+                UIController.renderBookings();
+                document.getElementById('authSection').style.display = 'none';
+                UIController.showNotification('Account created successfully!', 'success');
+                document.getElementById('signupFormElement').reset();
+            },
+            
+            logout: function() {
+                Database.clearCurrentUser();
+                UIController.updateAuthUI();
+                UIController.renderBookings();
+                UIController.showNotification('Logged out successfully!', 'success');
+            },
+            
+            handleBooking: function(e) {
+                e.preventDefault();
+                
+                // Check if user is logged in
+                const currentUser = Database.getCurrentUser();
+                if (!currentUser) {
+                    UIController.showNotification('Please log in to make a booking!', 'error');
+                    document.getElementById('authSection').style.display = 'block';
+                    document.getElementById('authSection').scrollIntoView({ behavior: 'smooth' });
+                    return;
+                }
+                
+                // Get form values
+                const booking = {
+                    destination: document.getElementById('destination').value,
+                    travelDate: document.getElementById('travelDate').value,
+                    duration: document.getElementById('duration').value,
+                    travelers: document.getElementById('travelers').value,
+                    accommodation: document.getElementById('accommodation').value,
+                    transport: document.getElementById('transport').value,
+                    fullName: document.getElementById('fullName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    nationality: document.getElementById('nationality').value,
+                    specialRequests: document.getElementById('specialRequests').value
+                };
+                
+                // Save booking to database
+                const bookingId = Database.addBooking(booking);
+                
+                // Show confirmation
+                UIController.showNotification('Booking submitted successfully!', 'success');
+                
+                // Reset form
+                document.getElementById('bookingForm').reset();
+                
+                // Update bookings list
+                UIController.renderBookings();
+                
+                // Scroll to dashboard
+                document.getElementById('dashboardSection').scrollIntoView({ behavior: 'smooth' });
+            },
+            
+            deleteBooking: function(bookingId) {
+                if (confirm('Are you sure you want to cancel this booking?')) {
+                    Database.deleteBooking(bookingId);
+                    UIController.renderBookings();
+                    UIController.showNotification('Booking cancelled successfully!', 'success');
+                }
+            }
+        };
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            AppController.init();
+        });
+    </script>
+</body>
+</html>
